@@ -1,4 +1,4 @@
-﻿---
+---
 name: Bug report
 about: Something does not work or looks wrong
 labels: bug
