@@ -142,7 +142,7 @@ status() {
 
 mkdir -p "$DATA" 2> /dev/null
 [ -d "$DATA" ] || { echo "FAILED: /mnt/persist is not writable"; exit 1; }
-say "== $TITLE: $1"
+say "== $TITLE $VERSION: $1"
 case "$1" in
 	install) install ;;
 	uninstall) uninstall ;;
