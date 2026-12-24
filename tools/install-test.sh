@@ -68,8 +68,9 @@ done; done
 [ $cuts -ge 8 ] || fail "only $cuts power cuts happened"
 echo "PASS $cuts power cuts: lsd.sh whole, no broken jar loaded, install and uninstall work afterwards"
 
-unit cmd; mkdir -p "$W/v"; cp -r "$W/card/." "$W/v/"; VOLUME=$W/v $SH "$W/v/mod/command.sh" > "$W/log" 2>&1; grep -q "OK: $TITLE installed" "$W/log" || fail "command.sh"
-echo "PASS command.sh as M.I.B. runs it"
+mkdir -p "$W/v"; cp -r "$W/card/." "$W/v/"
+for n in command custom; do unit "cmd-$n"; VOLUME=$W/v $SH "$W/v/mod/$n.sh" > "$W/log" 2>&1; grep -q "OK: $TITLE installed" "$W/log" || fail "$n.sh"; done
+echo "PASS command.sh and custom.sh as M.I.B. runs them"
 
 # all modules on the card together: install one, the other, the first again, remove the second; every order
 MODS=$(cd "$CARD/audi-mhi2-mods" && ls); n=$(echo $MODS | wc -w)

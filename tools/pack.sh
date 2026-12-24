@@ -8,7 +8,7 @@ import os, sys, zipfile
 root, mod, version = sys.argv[1:]
 card, out = f'{root}/out/sdcard', f'{root}/out/release/{mod}-{version}-K3663.zip'
 folder = f'audi-mhi2-mods/{mod}'
-files = {'mod/command.sh': f'{card}/mod/command.sh'}
+files = {f'mod/{n}.sh': f'{card}/mod/{n}.sh' for n in ('command', 'custom')}
 files |= {f'{folder}/{f}': f'{card}/{folder}/{f}' for f in sorted(os.listdir(f'{card}/{folder}'))}
 files |= {f'{folder}/{f}': f'{root}/{f}' for f in ('LICENSE', 'NOTICE.md')}
 with zipfile.ZipFile(out, 'w') as z:

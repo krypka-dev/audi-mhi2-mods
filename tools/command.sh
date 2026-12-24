@@ -1,5 +1,7 @@
 #!/bin/sh
-# Runs from M.I.B. as its individual user script: this file is mod/command.sh on the M.I.B. SD card.
+# Runs from M.I.B. as the user's own script. On the SD card it lies twice, because M.I.B. renamed that file in July 2024:
+#   mod/custom.sh    newer M.I.B.: =>M.I.B.<= / advanced_settings / run_custom_script / "Run /mod/custom.sh from m.i.b. SD"
+#   mod/command.sh   M.I.B. 3.6.0 to early 3.7.2: =>M.I.B.<= / advanced_settings / run_individual_script / "Run individual script"
 # It runs the installer of every module in the folder audi-mhi2-mods of the card.
 # ACTION: install | uninstall | status
 ACTION=install

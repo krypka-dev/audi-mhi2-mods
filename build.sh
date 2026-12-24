@@ -51,7 +51,7 @@ for t in $TESTS; do
   grep PASS "$W/log"
 done
 
-mkdir -p "$R/out/sdcard/mod"; cp "$R/tools/command.sh" "$R/out/sdcard/mod/"
+mkdir -p "$R/out/sdcard/mod"; for n in command custom; do cp "$R/tools/command.sh" "$R/out/sdcard/mod/$n.sh"; done
 cp "$R/tools/install.sh" "$M/module.conf" "$OUT/"; sha1sum "$JAR" | cut -d' ' -f1 > "$JAR.sha1"
 bash "$R/tools/install-test.sh" "$R/out/sdcard" "$ID"
 echo "READY $OUT"; sha256sum "$JAR"
