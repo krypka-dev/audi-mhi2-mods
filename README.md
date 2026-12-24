@@ -1,45 +1,59 @@
 # Audi MHI2 Mods
 
-Small, factory-looking additions for the Audi MMI (MIB2 High) of the A6 / A7 C7.5.
-No extra hardware, no replaced head unit: each mod is one file that the stock interface loads at start, and it can be removed again.
+**New features for the factory Audi MMI.**
 
-**Firmware:** `MHI2_ER_AU57x_K3663` (MU1425) only. The installer checks this and changes nothing on any other version.
+Analog VU meters, a 31-band spectrum analyzer and a cassette deck on the Media screen. Battery voltage and remaining fuel next to the clock. Everything runs on the original head unit, with the original display and controls. No extra hardware.
 
-**Status:** `0.1.0-beta`, the first public build. Both mods run in my own A7. Feedback and bug reports are very welcome, see [Feedback](#feedback).
+Developed and used daily on my own Audi A7 C7.5.
 
-| Mod | What it adds |
-| --- | --- |
-| [Media Visualizers](#media-visualizers) | VU meters, a spectrum analyzer and a cassette on the Media screen |
-| [Enhanced Status Bar](#enhanced-status-bar) | Battery voltage and fuel in litres next to the clock |
+**[Download](../../releases) · [Install](#install) · [Compatibility](#compatibility) · [Feedback](#feedback)**
+
+![License](https://img.shields.io/github/license/krypka-dev/audi-mhi2-mods)
+![Firmware](https://img.shields.io/badge/firmware-K3663-blue)
+![Status](https://img.shields.io/badge/status-public%20beta-orange)
 
 ---
 
 ## Media Visualizers
 
-A new **Visualization** key on the Media player screen opens three pictures. Turn the MMI knob to switch between them.
+A new **Visualization** key on the Media player screen opens the visualizers. Turn the MMI knob to switch between them.
 
-| VU meter | Spectrum | Cassette |
+### Retro Cassette
+
+Both reels turn while the track plays, and the tape winds from one reel to the other as the track goes on. The track name is written on the paper label.
+
+![Retro Cassette in the car](docs/media/retro-cassette.gif)
+
+### Analog VU Meters and Spectrum Analyzer
+
+| Analog VU Meters | Spectrum Analyzer |
+| --- | --- |
+| ![VU meters in the car](docs/media/vu-meters.gif) | ![Spectrum analyzer in the car](docs/media/spectrum.gif) |
+| Two needles, one for the left and one for the right channel, in the style of vintage hi-fi. | 31 bands in real time, with peak hold. |
+
+The needles and the spectrum follow the music with **Bluetooth audio**. Other sources are not verified yet. The cassette needs only the track time.
+
+<details>
+<summary>UI renders of the three visualizers</summary>
+
+Made from the same sprites and motion rules as the mod. Track text and fonts differ from the car.
+
+| VU Meters | Spectrum | Cassette |
 | --- | --- | --- |
-| ![VU meters in the car](docs/media/vu-meters.gif) | ![Spectrum analyzer in the car](docs/media/spectrum.gif) | ![Cassette in the car](docs/media/retro-cassette.gif) |
 | ![VU meters, UI render](docs/media/render-vu-meters.gif) | ![Spectrum, UI render](docs/media/render-spectrum.gif) | ![Cassette, UI render](docs/media/render-retro-cassette.gif) |
 
-Top row: filmed in the car. Bottom row: UI renders made from the same sprites and motion rules as the mod (track text and fonts differ from the car).
-
-- **VU meter:** two analog needles, left and right channel.
-- **Spectrum:** 31 bands with peak hold.
-- **Cassette:** the reels turn while the track plays, and the tape moves from one reel to the other with the track position.
-- The needles and the spectrum follow the music with **Bluetooth audio**. Other sources are not verified yet. The cassette needs only the track time.
+</details>
 
 ## Enhanced Status Bar
 
-Battery voltage and remaining fuel in litres, in the stock status line next to the clock.
+Battery voltage and remaining fuel in litres, in the stock status line next to the clock. The value changes colour when it gets low.
 
 ![Status bar colours](docs/media/status-bar-colors.png)
 
 | | White | Yellow | Red |
-| --- | --- | --- | --- |
-| Voltage | above 12.2 V | 12.2 V and below | below 12.0 V |
-| Fuel | above 20 L | 20 L and below | below 10 L |
+| --- | ---: | ---: | ---: |
+| Voltage | above 12.2 V | 12.0 – 12.2 V | below 12.0 V |
+| Fuel | above 20 L | 10 – 20 L | below 10 L |
 
 Each value has its own switch in **Setup MMI → Advanced settings**:
 
@@ -49,9 +63,19 @@ The settings clip and the colour samples are captures from the [qemu-mhi2 emulat
 
 ---
 
-## Install
+## Compatibility
 
-You need an SD card with [M.I.B. (More Incredible Bash)](https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash) and a unit on K3663.
+| | |
+| --- | --- |
+| Car | Audi A6 / A7 C7.5 with MIB2 High |
+| Firmware | `MHI2_ER_AU57x_K3663` (MU1425) |
+| Needed | SD card with [M.I.B. (More Incredible Bash)](https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash) |
+
+**How to check your firmware:** open **Setup MMI → Version information** and look at the software version. It must read `MHI2_ER_AU57x_K3663`.
+
+The installer checks the firmware by itself and changes nothing on any other version. Have another version and want these mods? Tell me in [Discussions](../../discussions).
+
+## Install
 
 1. **Make an M.I.B. backup first.** This is a beta and it changes a start script of the unit.
 2. Download a package from [Releases](../../releases) and check it against `SHA256SUMS`.
@@ -61,7 +85,21 @@ You need an SD card with [M.I.B. (More Incredible Bash)](https://github.com/Mr-M
    - M.I.B. 3.6.0 to early 3.7.2: `=>M.I.B.<=` → `advanced_settings` → `run_individual_script` → "Run individual script"
 5. Wait for `OK: ... installed`, then restart the MMI.
 
-To check or remove a mod, open `mod/custom.sh` and `mod/command.sh` on the card (the same script under two names), set `ACTION=status` or `ACTION=uninstall` in both, and run it the same way.
+### Switch a mod off without uninstalling
+
+If anything looks wrong, you do not need a computer. Put an empty file in the root of an SD card or USB stick and restart the MMI with it inserted:
+
+| File | Effect |
+| --- | --- |
+| `media-visualizers.disable` | starts without Media Visualizers |
+| `enhanced-status-bar.disable` | starts without Enhanced Status Bar |
+| `audi-mhi2-mods.disable` | starts without both |
+
+### Check or uninstall
+
+Open `mod/custom.sh` and `mod/command.sh` on the card (the same script under two names), set `ACTION=status` or `ACTION=uninstall` in both, and run it the same way.
+
+The script acts on **every mod folder on the card**. To remove only one mod, leave only its folder in `audi-mhi2-mods` on the card before you run it.
 
 ### What the installer changes
 
@@ -70,16 +108,6 @@ To check or remove a mod, open `mod/custom.sh` and `mod/command.sh` on the card 
 - one folder in `/mnt/persist` for settings and the install log.
 
 No firmware file is replaced. The installer stops without changing anything if the firmware is not K3663, if the package is damaged, or if another mod already uses the same firmware classes.
-
-### Switch a mod off without uninstalling
-
-Put an empty file in the root of an SD card or USB stick and restart the MMI with it inserted:
-
-| File | Effect |
-| --- | --- |
-| `media-visualizers.disable` | starts without Media Visualizers |
-| `enhanced-status-bar.disable` | starts without Enhanced Status Bar |
-| `audi-mhi2-mods.disable` | starts without both |
 
 ### Known limits
 
@@ -97,9 +125,26 @@ bash build.sh media-visualizers   /path/to/lsd.jar
 
 ## Feedback
 
-Tried it? Please open an [issue](../../issues) and tell me how it went, also when everything simply worked. For a bug, add the output of `ACTION=status` and a photo of the screen. I am happy to fix what you find.
+Tried it? Tell me how it went in [Discussions](../../discussions), also when everything simply worked. For a bug, please open an [issue](../../issues) with the output of `ACTION=status` and a photo of the screen. I am happy to fix what you find.
 
-Ideas for the next mods are welcome too.
+## About the project
+
+I started this while exploring what the original infotainment system of my Audi A7 can still do, ten years after it left the factory. The goal is to add to the hardware that is already in the car and keep the original design and controls.
+
+The mods are developed on an MMI emulator and run in my own car.
+
+### Related projects
+
+| Project | Status |
+| --- | --- |
+| [qemu-mhi2](https://github.com/krypka-dev/qemu-mhi2), the MMI emulator with K3663 support | Available |
+| Media Visualizers | Public beta |
+| Enhanced Status Bar | Public beta |
+| Native wireless CarPlay, no dongle | Running in my car, not released |
+| CarPlay map on the instrument cluster | Running in my car, not released |
+| Sport display with a 3D view of the car | In development |
+
+Unreleased work is listed as a progress note. No release dates are set.
 
 ## Credits
 
