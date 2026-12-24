@@ -18,29 +18,29 @@ Developed and used daily on my own Audi A7 C7.5.
 
 A new **Visualization** key on the Media player screen opens the visualizers. Turn the MMI knob to switch between them.
 
-### Retro Cassette
+### Analog VU Meters
 
-Both reels turn while the track plays, and the tape winds from one reel to the other as the track goes on. The track name is written on the paper label.
+Two needles, one for the left and one for the right channel, in the style of vintage hi-fi.
 
-![Retro Cassette in the car](docs/media/retro-cassette.gif)
+![Analog VU Meters](docs/media/render-vu-meters.gif)
 
-### Analog VU Meters and Spectrum Analyzer
+### Spectrum Analyzer and Retro Cassette
 
-| Analog VU Meters | Spectrum Analyzer |
+| Spectrum Analyzer | Retro Cassette |
 | --- | --- |
-| ![VU meters in the car](docs/media/vu-meters.gif) | ![Spectrum analyzer in the car](docs/media/spectrum.gif) |
-| Two needles, one for the left and one for the right channel, in the style of vintage hi-fi. | 31 bands in real time, with peak hold. |
+| ![Spectrum Analyzer](docs/media/render-spectrum.gif) | ![Retro Cassette](docs/media/render-retro-cassette.gif) |
+| 31 bands in real time, with peak hold. | Both reels turn while the track plays, and the tape winds from one reel to the other as the track goes on. The track name is written on the paper label. |
 
 The needles and the spectrum follow the music with **Bluetooth audio**. Other sources are not verified yet. The cassette needs only the track time.
 
-<details>
-<summary>UI renders of the three visualizers</summary>
+The clips above are UI renders, made from the same sprites and motion rules as the mod.
 
-Made from the same sprites and motion rules as the mod. Track text and fonts differ from the car.
+<details>
+<summary>Real footage from the car</summary>
 
 | VU Meters | Spectrum | Cassette |
 | --- | --- | --- |
-| ![VU meters, UI render](docs/media/render-vu-meters.gif) | ![Spectrum, UI render](docs/media/render-spectrum.gif) | ![Cassette, UI render](docs/media/render-retro-cassette.gif) |
+| ![VU meters in the car](docs/media/vu-meters.gif) | ![Spectrum analyzer in the car](docs/media/spectrum.gif) | ![Cassette in the car](docs/media/retro-cassette.gif) |
 
 </details>
 
