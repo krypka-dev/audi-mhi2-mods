@@ -93,7 +93,7 @@ bash build.sh enhanced-status-bar /path/to/lsd.jar
 bash build.sh media-visualizers   /path/to/lsd.jar
 ```
 
-`lsd.jar` is the class archive of your own unit's `lsd.jxe` (K3663), unpacked with `jxe2jar`. It is not part of this repository. You need JDK 17 or newer and Python 3. The result is `out/sdcard`.
+`lsd.jar` is the class archive of your own unit's `lsd.jxe` (K3663), unpacked with `jxe2jar`. It is not part of this repository. You need JDK 17 or newer and Python 3. The first build downloads the ASM library from Maven Central. The result is `out/sdcard`.
 
 ## Feedback
 
