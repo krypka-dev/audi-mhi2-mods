@@ -22,14 +22,24 @@ A new **Visualization** key on the Media player screen opens the visualizers. Tu
 
 Two needles, one for the left and one for the right channel, in the style of vintage hi-fi.
 
-![Analog VU Meters](docs/media/render-vu-meters.gif)
+<img src="docs/media/render-vu-meters.gif" alt="Analog VU Meters" width="100%">
 
 ### Spectrum Analyzer and Retro Cassette
 
-| Spectrum Analyzer | Retro Cassette |
-| --- | --- |
-| ![Spectrum Analyzer](docs/media/render-spectrum.gif) | ![Retro Cassette](docs/media/render-retro-cassette.gif) |
-| 31 bands in real time, with peak hold. | Both reels turn while the track plays, and the tape winds from one reel to the other as the track goes on. The track name is written on the paper label. |
+<table>
+  <tr>
+    <th width="50%">Spectrum Analyzer</th>
+    <th width="50%">Retro Cassette</th>
+  </tr>
+  <tr>
+    <td><img src="docs/media/render-spectrum.gif" alt="Spectrum Analyzer" width="100%"></td>
+    <td><img src="docs/media/render-retro-cassette.gif" alt="Retro Cassette" width="100%"></td>
+  </tr>
+  <tr>
+    <td valign="top">31 bands in real time, with peak hold.</td>
+    <td valign="top">The reels turn while the track plays, and the tape winds from one reel to the other.</td>
+  </tr>
+</table>
 
 The needles and the spectrum follow the music with **Bluetooth audio**. Other sources are not verified yet. The cassette needs only the track time.
 
@@ -38,9 +48,18 @@ The clips above are UI renders, made from the same sprites and motion rules as t
 <details>
 <summary>Real footage from the car</summary>
 
-| VU Meters | Spectrum | Cassette |
-| --- | --- | --- |
-| ![VU meters in the car](docs/media/vu-meters.gif) | ![Spectrum analyzer in the car](docs/media/spectrum.gif) | ![Cassette in the car](docs/media/retro-cassette.gif) |
+<table>
+  <tr>
+    <th width="33%">VU Meters</th>
+    <th width="33%">Spectrum</th>
+    <th width="33%">Cassette</th>
+  </tr>
+  <tr>
+    <td><img src="docs/media/vu-meters.gif" alt="VU meters in the car" width="100%"></td>
+    <td><img src="docs/media/spectrum.gif" alt="Spectrum analyzer in the car" width="100%"></td>
+    <td><img src="docs/media/retro-cassette.gif" alt="Cassette in the car" width="100%"></td>
+  </tr>
+</table>
 
 </details>
 
