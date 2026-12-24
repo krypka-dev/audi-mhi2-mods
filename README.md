@@ -119,7 +119,3 @@ If you use or share parts of this project, please say where they came from and l
 GPL-3.0, see [LICENSE](LICENSE). No warranty: you change your own head unit at your own risk.
 
 No firmware file is part of this repository. Audi is a trademark of AUDI AG. This project is not connected with AUDI AG.
-
----
-
-Made by [Krypka](https://github.com/krypka-dev).
