@@ -18,7 +18,7 @@ public class Activator extends AbstractHMIActivator {
         if(factory==null) {
             try { factory=new AdvancedSettingsFactory(getFramework()); }
             catch(Throwable t) {
-                System.out.println("STATUSBAR settings factory failed, stock one used");
+                de.audi.tghu.hmi.view.StatusLineLog.log("settings factory failed, stock one used");
                 factory=new SettingsScreenFactory(getFramework());
             }
         }

@@ -1,27 +1,23 @@
 #!/bin/sh
-# Enhanced Status Bar for Audi MHI2, firmware MHI2_ER_AU57x_K3663 (MU1425).
+# Installs one module for Audi MHI2, firmware MHI2_ER_AU57x_K3663 (MU1425). What it is stands in module.conf next to this file.
 # install.sh install | uninstall | status
 # Changes on the unit: one jar, one marked block in lsd.sh, one folder in /mnt/persist. Other mods in lsd.sh stay as they are.
 # The way of loading a jar and of telling the firmware by lsd.jxe follows MIB2-Patcher, Copyright (c) 2026 TfourJ, GPL-3.0.
 
-NAME=EnhancedStatusBar
-MARK="#ENHANCED_STATUS_BAR"
+HERE=$(dirname "$0")
+. "$HERE/module.conf" || exit 1
 FIRMWARE=0b0340deda476160cd63d54ca2e36f316d08c068	# sha1 of the first 64 bytes of lsd.jxe
-OFF=enhanced-status-bar.disable						# empty file in the root of a card or stick: the MMI starts without the jar
+OFF=$ID.disable										# empty file in the root of a card or stick: the MMI starts without the jar
 OFF_ALL=audi-mhi2-mods.disable						# the same for all modules
-# Firmware classes this jar needs for itself, in the stock version. A mod that has them too cannot work next to it.
-CLASSES="de/audi/tghu/system/hmi/Activator.class de/audi/tghu/settings/hmi/Activator.class
-de/audi/tghu/system/hmi/mibhigh3d/SystemScreenFactory.class de/audi/tghu/settings/hmi/mibhigh3d/SettingsScreenFactory.class"
 
 T=${MODS_TEST_ROOT:-}								# tests only
 export PATH=/proc/boot:/sbin:/bin:/usr/bin:/usr/sbin:/net/mmx/bin:/net/mmx/usr/bin:/net/mmx/mnt/app/armle/bin:/net/mmx/mnt/app/armle/usr/bin:$PATH
-HERE=$(dirname "$0")
 APP=$T/net/mmx/mnt/app
 LSD=$APP/eso/hmi/lsd/lsd.sh
 JARS=$APP/eso/hmi/lsd/jars
 JAR=$JARS/$NAME.jar
 JXE=$T/net/mmx/ifs/lsd.jxe
-DATA=$T/net/mmx/mnt/persist/enhanced-status-bar
+DATA=$T/net/mmx/mnt/persist/$ID
 
 # M.I.B. runs this on the RCC, the files are on the MMX: what fails across that link is tried again on the MMX itself
 mmx() { "$@" 2> /dev/null || on -f mmx "$@" 2> /dev/null; }
@@ -60,13 +56,13 @@ starts() {
 }
 line() { out "$1 $MARK"; }
 block() {
-	line "ESB_JAR=/eso/hmi/lsd/jars/$NAME.jar; ESB_OFF="
+	line "MOD_JAR=/eso/hmi/lsd/jars/$NAME.jar; MOD_OFF="
 	# a card mounts a few seconds after this point
 	line 'for t in 1 2 3 4 5; do [ -d /fs/sda0 ] || [ -d /fs/sdb0 ] || [ -d /fs/usb0_0 ] || sleep 1; done'
-	line "for d in /eso/hmi/lsd /fs/sda0 /fs/sdb0 /fs/usb0 /fs/usb0_0; do [ -f \$d/$OFF ] && ESB_OFF=1; [ -f \$d/$OFF_ALL ] && ESB_OFF=1; done"
-	line 'if [ -z "$ESB_OFF" ] && [ -f $ESB_JAR ]; then case "$BOOTCLASSPATH" in'
-	line '*-Xbootclasspath/p:*) BOOTCLASSPATH="${BOOTCLASSPATH%%-Xbootclasspath/p:*}-Xbootclasspath/p:$ESB_JAR:${BOOTCLASSPATH#*-Xbootclasspath/p:}" ;;'
-	line '*) BOOTCLASSPATH="$BOOTCLASSPATH -Xbootclasspath/p:$ESB_JAR" ;;'
+	line "for d in /eso/hmi/lsd /fs/sda0 /fs/sdb0 /fs/usb0 /fs/usb0_0; do [ -f \$d/$OFF ] && MOD_OFF=1; [ -f \$d/$OFF_ALL ] && MOD_OFF=1; done"
+	line 'if [ -z "$MOD_OFF" ] && [ -f $MOD_JAR ]; then case "$BOOTCLASSPATH" in'
+	line '*-Xbootclasspath/p:*) BOOTCLASSPATH="${BOOTCLASSPATH%%-Xbootclasspath/p:*}-Xbootclasspath/p:$MOD_JAR:${BOOTCLASSPATH#*-Xbootclasspath/p:}" ;;'
+	line '*) BOOTCLASSPATH="$BOOTCLASSPATH -Xbootclasspath/p:$MOD_JAR" ;;'
 	line 'esac; fi'
 }
 # Writes lsd.sh anew without our lines, with $1 = add plus the current block; one rename puts it in place
@@ -93,7 +89,7 @@ conflict() {
 	for j in "$JARS"/*.jar; do
 		b=${j##*/}
 		[ -f "$j" ] && [ "$b" != "$NAME.jar" ] && grep "$b" "$LSD" 2> /dev/null | grep -qv '^#' || continue
-		for c in $CLASSES; do grep -q "$c" "$j" 2> /dev/null && { echo "$b"; return 0; }; done
+		for c in $REPLACES $EXTENDS; do grep -q "$c.class" "$j" 2> /dev/null && { echo "$b"; return 0; }; done
 	done
 	return 1
 }
@@ -119,7 +115,7 @@ install() {
 	mmx mv -f "$JAR.new" "$JAR" || die "could not put the jar in place"
 	rewrite add || die "could not change lsd.sh, it is as it was"
 	ro
-	say "OK: Enhanced Status Bar installed. Restart the MMI. Setup MMI, Advanced settings"
+	say "OK: $TITLE installed. Restart the MMI. $WHERE"
 }
 uninstall() {
 	check
@@ -130,7 +126,7 @@ uninstall() {
 	[ ! -f "$JAR" ] || die "could not remove $JAR, it is not loaded any more"
 	rm -f "$DATA/settings.conf" "$DATA/lsd.sh.before"
 	ro
-	say "OK: Enhanced Status Bar removed. Restart the MMI"
+	say "OK: $TITLE removed. Restart the MMI"
 }
 status() {
 	id=$(firmware)
@@ -141,13 +137,12 @@ status() {
 	else say "jar: another version than on the card"; fi
 	other=$(conflict) && say "conflict: $other"
 	for p in car Env; do say "RCC $p: $(sha "$T/net/rcc/bin/$p")"; done
-	f=$T/net/mmx/fs/tmpfs/enhanced-status-bar.txt
-	[ ! -f "$f" ] || say "reader: $(cat "$f")"
+	[ -z "$REPORT" ] || [ ! -f "$T/net/mmx$REPORT" ] || say "module: $(cat "$T/net/mmx$REPORT")"
 }
 
 mkdir -p "$DATA" 2> /dev/null
 [ -d "$DATA" ] || { echo "FAILED: /mnt/persist is not writable"; exit 1; }
-say "== $1"
+say "== $TITLE: $1"
 case "$1" in
 	install) install ;;
 	uninstall) uninstall ;;

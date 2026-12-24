@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><body style="background:#000"><script>
+// Sprites of the Media visualizer. art.py saves every entry of S as ../png/NAME.png.
+const pi=Math.PI,tau=2*pi,{sin,cos}=Math,GOLD='#ffaa06',F='"Liberation Sans Narrow","Arial Narrow","Liberation Sans",Arial';
+let c;
+function grad(x,y,X,Y,...s){let g=c.createLinearGradient(x,y,X,Y);s.forEach((v,i)=>g.addColorStop(i/(s.length-1),v));return g}
+function rect(x,y,w,h,f,r=0){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill()}
+function dot(x,y,r,f){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=f;c.fill()}
+function line(x,y,X,Y,f,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=f;c.lineWidth=w;c.stroke()}
+function txt(s,x,y,size,f,align='center',weight=400){c.font=weight+' '+size+'px '+F;c.fillStyle=f;c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y)}
+function metal(x,y,r){dot(x,y,r+2,'#090909');dot(x,y,r,grad(x-r,y-r,x+r,y+r,'#5b5d61','#f8f9fa','#70747a','#34383b','#dadde0'));dot(x,y,r*.4,'#151616')}
+const S={};
+// VU: the same numbers are in VizMeter.ANGLE
+const A=[-.92,-.77,-.54,-.19,.045,.175,.31,.45,.59,.75,.92];
+S['vu']=[364,213,()=>{c.translate(182,6);
+ rect(-182,-6,364,213,grad(0,-6,0,207,'#898989','#232323','#161616','#545454'),12);rect(-181,-4,362,209,'#101010',11);
+ rect(-175,2,350,195,grad(0,2,0,197,'#594127','#f0c581','#ffe6ae','#ffe0a0','#bb8d4e'),7);
+ c.save();c.beginPath();c.roundRect(-175,2,350,195,7);c.clip();
+ let g=c.createRadialGradient(0,205,20,0,205,230);g.addColorStop(0,'#fff6d8aa');g.addColorStop(.55,'#ffe9b000');g.addColorStop(1,'#3a200066');c.fillStyle=g;c.fillRect(-175,2,350,195);
+ const ink='#32251a',red='#b42913',cy=208;
+ const arc=(r,a,b,f,w)=>{c.beginPath();c.arc(0,cy,r,a-pi/2,b-pi/2);c.strokeStyle=f;c.lineWidth=w;c.stroke()};
+ const mark=(a,r,R,f,w)=>line(sin(a)*r,cy-cos(a)*r,sin(a)*R,cy-cos(a)*R,f,w);
+ arc(151,-.92,.45,ink,2);arc(151,.45,.92,red,5);arc(131,-.92,.45,ink,1);
+ A.forEach((a,i)=>{let f=i>=7?red:ink;mark(a,138,157,f,2);if(i)for(let j=1;j<4;j++)mark(a+(A[i-1]-a)*j/4,145,151,i>7?red:ink,1);
+  txt(['−20','10','7','5','3','2','1','0','1','2','3'][i],sin(a)*173,cy-cos(a)*173,18,f,'center',700)});
+ txt('VU',0,113,33,ink,'center',700);c.restore();}];
+for(const [k,s] of [['l','L E F T'],['r','R I G H T']])S['vu-'+k]=[80,18,()=>txt(s,40,9,14,'#32251a','center',700)];
+// needle and its shadow: pivot at (6,170), it reaches down to 16 px from the pivot, under the cover
+S['vu-needle']=[13,154,()=>{c.beginPath();c.moveTo(5.4,0);c.lineTo(7.6,0);c.lineTo(8,154);c.lineTo(5,154);c.closePath();c.fillStyle='#17100b';c.fill()}];
+S['vu-shadow']=[13,154,()=>{c.filter='blur(1.6px)';c.fillStyle='#30160066';c.fillRect(5,3,3,151)}];
+S['vu-cover']=[122,34,()=>{c.translate(61,-176);rect(-57,178,114,21,grad(0,178,0,198,'#5d554b','#161616','#090909'),8);metal(0,189,7)}];
+// spectrum: 31 columns, pitch 22, 24 segments of 8 px
+S['sp-lit']=[682,192,()=>{for(let i=0;i<31;i++)for(let j=0;j<24;j++)rect(i*22+2,186-j*8,17,6,j>=21?'#ff5327':j>16?'#ffe293':GOLD,.8)}];
+S['sp-dark']=[22,192,()=>{rect(0,0,22,192,'#000');for(let j=0;j<24;j++)rect(2,186-j*8,17,6,'#1c1a16',.8)}];
+S['sp-peak']=[17,2,()=>rect(0,0,17,2,'#fff2d3')];
+S['sp-scale']=[760,226,()=>{for(let j=0;j<6;j++){let y=198-j*37.6;line(39,y,46,y,'#777');line(730,y,737,y,'#777');txt(j===5?'0':'−'+(30-j*6),34,y,17,'#b8b8b8','right')}
+ for(let i=0;i<=30;i+=5)txt(['20','63','200','630','2k','6.3k','20k'][i/5],46+i*22+12,215,17,'#c6c6c6')}];
+// cassette, origin = centre
+S['tape']=[492,260,()=>{c.translate(246,129);
+ rect(-246,-129,492,258,grad(0,-129,0,129,'#999','#303033','#1c1c1f','#747477'),14);rect(-244,-126,488,253,'#232326',13);
+ for(let y=-119;y<120;y+=4)line(-238,y,238,y,'#303033');
+ rect(-218,-111,436,194,'#e2dcca',12);rect(-207,-101,34,33,'#222',3);txt('A',-190,-84,25,'#fff','center',700);txt('C 90',200,-84,24,'#25211f','right',700);
+ line(-207,-61,206,-61,'#262624',2);
+ for(let i=0;i<4;i++)rect(-218,-47+i*21,436,20,['#ffbc13','#f28717','#da4718','#8e271a'][i]);
+ rect(-164,-47,328,105,'#131314',48);
+ txt('TYPE II    •    HIGH POSITION',0,70,15,'#231f1b','center',700);
+ for(let k of [-1,1])for(let y of [-111,111]){metal(k*230,y,6);line(k*230-4,y,k*230+4,y,'#222',2)}
+ c.beginPath();c.moveTo(-158,127);c.lineTo(-142,91);c.lineTo(142,91);c.lineTo(158,127);c.fillStyle='#131314';c.fill();
+ for(let k of [-1,1]){dot(k*113,111,9,'#030303');dot(k*73,109,6,'#030303')}metal(0,103,6)}];
+S['tape-window']=[134,56,()=>rect(0,0,134,56,'#8d8b80',5)];
+S['tape-pack']=[190,190,()=>{dot(95,95,94.5,'#39271f');for(let r=50;r<94;r+=5){c.beginPath();c.arc(95,95,r,0,tau);c.strokeStyle='#4a342a';c.lineWidth=.7;c.stroke()}}];
+S['tape-glass']=[134,56,()=>{for(let i=-4;i<=4;i++)line(67+i*13,2,67+i*13,i%2?9:14,'#eee',1.5);rect(0,0,134,56,grad(0,0,134,56,'#ffffff30','#ffffff00','#ffffff12'),5)}];
+S['tape-hub']=[92,92,()=>{c.translate(46,46);dot(0,0,45,'#454548');dot(0,0,41,'#080809');dot(0,0,33,'#e4e2d9');dot(0,0,25,'#171719');for(let j=0;j<6;j++){rect(-4,-27,8,10,'#e4e2d9',1);c.rotate(pi/3)}}];
+S['dot-1']=[10,10,()=>dot(5,5,4,GOLD)];
+S['dot-0']=[10,10,()=>dot(5,5,3,'#555')];
+window.make=n=>{const [w,h,f]=S[n],k=document.createElement('canvas');k.width=w;k.height=h;c=k.getContext('2d');c.save();f();c.restore();return k.toDataURL('image/png')};
+window.names=Object.keys(S);
+</script>

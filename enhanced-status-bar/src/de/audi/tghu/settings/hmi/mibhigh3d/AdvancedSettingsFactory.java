@@ -28,15 +28,15 @@ public class AdvancedSettingsFactory extends SettingsScreenFactory {
     protected Screen createScreen(int id,int terminal) {
         if(id==ADVANCED) {
             try { return advanced(terminal); }
-            catch(Throwable t) { System.out.println("STATUSBAR advanced settings screen failed"); t.printStackTrace(); }
+            catch(Throwable t) { de.audi.tghu.hmi.view.StatusLineLog.log("advanced settings screen failed"); t.printStackTrace(); de.audi.tghu.hmi.view.StatusLineLog.log(String.valueOf(t)); }
         }
         Screen s=super.createScreen(id,terminal);
         if(id==SETUP) {
             try {
                 AbstractWidget menu=StatusLineCell.find((AbstractWidget)(Object)s,"menu");
                 if(menu!=null) menu.add(new AdvancedSettingsLink("Advanced settings",OPEN_ADVANCED));
-                System.out.println(menu!=null?"STATUSBAR setup line added":"STATUSBAR no menu on Setup MMI");
-            } catch(Throwable t) { System.out.println("STATUSBAR setup line failed"); t.printStackTrace(); }
+                de.audi.tghu.hmi.view.StatusLineLog.log(menu!=null?"setup line added":"no menu on Setup MMI");
+            } catch(Throwable t) { de.audi.tghu.hmi.view.StatusLineLog.log("setup line failed"); t.printStackTrace(); de.audi.tghu.hmi.view.StatusLineLog.log(String.valueOf(t)); }
         }
         return s;
     }
@@ -112,7 +112,7 @@ public class AdvancedSettingsFactory extends SettingsScreenFactory {
             {w[6],w[5],w[2],w[1],w[0],w[0]},{w[0],w[0]},{w[1],w[0],w[0]},{w[3]}});
         s.add(border);
         for(int i=0;i<ref.length;i++) s.add(ref[i]);
-        System.out.println("STATUSBAR advanced settings built");
+        de.audi.tghu.hmi.view.StatusLineLog.log("advanced settings built");
         return s;
     }
 }

@@ -40,6 +40,6 @@ final class StatusLineSettings {
         try {
             FileOutputStream out=new FileOutputStream(FILE);
             try { out.write(b); } finally { out.close(); }
-        } catch(IOException e) { System.out.println("STATUSBAR settings not saved"); }
+        } catch(IOException e) { StatusLineLog.log("settings not saved"); }
     }
 }

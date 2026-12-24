@@ -42,7 +42,7 @@ public final class StatusLineCell extends DebugInfoCellWidget implements TimerLi
             AbstractPartialPopupWidget s=(AbstractPartialPopupWidget)(Object)popup;
             StatusBarWidgetD4 bar=(StatusBarWidgetD4)find(s,"statusBar");
             AbstractWidget old=find(s,"statusDebugInfo");
-            if(bar==null || old==null || old instanceof StatusLineCell) { System.out.println("STATUSBAR status line not as expected"); return; }
+            if(bar==null || old==null || old instanceof StatusLineCell) { StatusLineLog.log("status line not as expected"); return; }
             StatusLineCell cell=new StatusLineCell();
             cell.setWidgetName("statusDebugInfo");
             cell.setAlignment(2,0,0,-1);
@@ -53,8 +53,8 @@ public final class StatusLineCell extends DebugInfoCellWidget implements TimerLi
                 HMIView[] v=s.views[i];
                 for(int j=0;v!=null && j<v.length;j++) if(v[j]==old) v[j]=cell;
             }
-            System.out.println("STATUSBAR cell installed");
-        } catch(Throwable t) { System.out.println("STATUSBAR cell failed"); t.printStackTrace(); }
+            StatusLineLog.log("cell installed");
+        } catch(Throwable t) { StatusLineLog.log("cell failed"); t.printStackTrace(); StatusLineLog.log(String.valueOf(t)); }
     }
     public static AbstractWidget find(AbstractWidget w,String name) {
         if(name.equals(w.getWidgetName())) return w;
@@ -169,7 +169,7 @@ public final class StatusLineCell extends DebugInfoCellWidget implements TimerLi
         try {
             clock=new Timer("Enhanced status bar",PERIOD*1000L,false,new TimerSyncer(this));
             clock.restart();
-        } catch(RuntimeException e) { clock=null; System.out.println("STATUSBAR no timer"); }
+        } catch(RuntimeException e) { clock=null; StatusLineLog.log("no timer"); }
     }
     private void stopClock() {
         Timer old=clock;
